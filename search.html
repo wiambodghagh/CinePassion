@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche - Cinéma</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js" defer></script>
+    <script src="js/search.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Cinéma</h1>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="search.html">Recherche</a>
+            <a href="favoris.html">Mes Favoris ❤️</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Rechercher un film</h2>
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Entrez le nom d'un film..."
+        >
+
+        <div id="search-results"></div>
+
+        <button id="load-more-search" style="display:none;">
+            Charger plus
+        </button>
+    </main>
+
+</body>
+</html>
