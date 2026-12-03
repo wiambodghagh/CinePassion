@@ -1,14 +1,20 @@
-
 const searches = [
-    "love",
     "action",
-    "star",
-    "night",
-    "man",
-    "world",
-    "life",
+    "comedy",
+    "romance",
+    "horror",
+    "adventure",
+    "drama",
+    "fantasy",
+    "thriller",
+    "animation",
+    "science",
+    "space",
+    "magic",
     "king",
-    "the"
+    "love",
+    "war",
+    "family"
 ];
 
 const container = document.getElementById("movies-container");

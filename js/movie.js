@@ -1,4 +1,3 @@
-
 const detailsContainer = document.getElementById("movie-details");
 
 const params = new URLSearchParams(window.location.search);
@@ -17,16 +16,16 @@ async function getMovieDetails() {
     const movie = await response.json();
 
     if (movie.Response === "True") {
-        const dvdDate = movie.DVD !== "N/A"
+        const dvdDate = movie.DVD && movie.DVD !== "N/A"
             ? new Date(movie.DVD).toLocaleDateString("fr-FR")
             : "Non disponible";
-const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+        const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-const isFavorite = favorites.some(item => item.imdbID === movie.imdbID);
+        const isFavorite = favorites.some(item => item.imdbID === movie.imdbID);
 
-const favoriteButtonText = isFavorite
-    ? "Retirer des favoris ❤️"
-    : "Ajouter aux favoris ❤️";
+        const favoriteButtonText = isFavorite
+            ? "Retirer des favoris ❤️"
+            : "Ajouter aux favoris ❤️";
         detailsContainer.innerHTML = `
         <button id="favorite-button">${favoriteButtonText}</button>
             <h2>${movie.Title}</h2>
@@ -35,7 +34,7 @@ const favoriteButtonText = isFavorite
             <p><strong>Genre :</strong> ${movie.Genre}</p>
             <p><strong>Acteurs :</strong> ${movie.Actors}</p>
             <p><strong>Résumé :</strong> ${movie.Plot}</p>
-            <p><strong>Note IMDb :</strong> ${movie.imdbRating}</p>
+            <p><strong>Note IMDb :</strong> ${movie.imdbRating}/10</p>
             <p><strong>Sortie DVD :</strong> ${dvdDate}</p>
         `;
     } else {

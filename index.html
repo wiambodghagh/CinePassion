@@ -13,7 +13,10 @@
 <body>
 
     <header>
-        <h1>CinéVillage</h1>
+       <h1 class="logo">
+    <span class="logo-icon">🍿</span>
+    CinéPassion
+</h1>
         <nav>
             <a href="index.html">Accueil</a>
             <a href="search.html">Recherche</a>
@@ -24,6 +27,20 @@
 <main>
 
     <section class="hero">
+
+    <div class="hero-reel">
+        <div class="reel">
+            <div class="reel-center"></div>
+            <div class="reel-hole hole1"></div>
+            <div class="reel-hole hole2"></div>
+            <div class="reel-hole hole3"></div>
+            <div class="reel-hole hole4"></div>
+            <div class="reel-hole hole5"></div>
+            <div class="reel-hole hole6"></div>
+        </div>
+    </div>
+
+    <div class="hero-content">
         <h2>Bienvenue dans CinéVillage</h2>
 
         <p>
@@ -34,18 +51,15 @@
         <a href="search.html" class="hero-button">
             Découvrir les films
         </a>
-    </section>
+    </div>
 
-    <h2>Films à l'affiche</h2>
+</section>
+
+        <h2>Films à l'affiche</h2>
     <section id="movies-container"></section>
-
+    <button id="load-more">Voir plus</button>
 
 </main>
-
-    
-        <section id="movies-container"></section>
-        <button id="load-more">Voir plus</button>
-    </main>
 <footer>
     <h3>🎬 CinéVillage</h3>
     <p>Votre cinéma, votre univers.</p>

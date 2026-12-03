@@ -1,4 +1,3 @@
-
 const favoritesContainer = document.getElementById("favorites-container");
 
 // Récupérer les favoris depuis LocalStorage

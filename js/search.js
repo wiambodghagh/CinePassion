@@ -1,4 +1,3 @@
-
 const searchInput = document.getElementById("search-input");
 const resultsContainer = document.getElementById("search-results");
 const loadMoreButton = document.getElementById("load-more-search");

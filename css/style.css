@@ -1,4 +1,3 @@
-
 /* RESET */
 * {
     margin: 0;
@@ -44,6 +43,7 @@ nav a:visited {
 nav a:hover {
     color: #D98A9D;
 }
+
 /* MAIN */
 main {
     padding: 35px 5%;
@@ -192,11 +192,103 @@ input:focus {
     color: #E6CED0;
 }
 
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(135deg, #40202E, #28151C, #5A2638);
+    padding: 55px 45px;
+    border-radius: 18px;
+    margin-bottom: 65px;
+    border: 1px solid #704052;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+    min-height: 350px;
+}
+
+/* FILM REEL */
+.hero-reel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reel {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    position: relative;
+
+    background: linear-gradient(145deg, #F5D98B, #B88635, #E8C36D);
+    border: 8px solid #D6AD58;
+
+    box-shadow: 0 0 35px rgba(218, 174, 85, 0.25),
+                inset 0 0 20px rgba(80, 45, 10, 0.4);
+
+    animation: reelRotate 20s linear infinite;
+}
+
+.reel-center {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: #351D27;
+    border: 8px solid #F0D18A;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.reel-hole {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #351D27;
+    border: 4px solid #F0D18A;
+    border-radius: 50%;
+}
+
+.hole1 { top: 18px; left: 50%; transform: translateX(-50%); }
+.hole2 { top: 48px; right: 25px; }
+.hole3 { bottom: 48px; right: 25px; }
+.hole4 { bottom: 18px; left: 50%; transform: translateX(-50%); }
+.hole5 { bottom: 48px; left: 25px; }
+.hole6 { top: 48px; left: 25px; }
+
+@keyframes reelRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* HERO TEXT */
+.hero-content {
+    flex: 1.3;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 22px;
+    color: #F3E6D8;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #E6CED0;
+}
 .hero-button {
     display: inline-block;
     background-color: #8F3045;
     color: #F3E6D8;
-    padding: 15px 30px;
+    padding: 13px 23px;
+    margin-top: 28px;
     border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
@@ -205,19 +297,29 @@ input:focus {
 
 .hero-button:hover {
     background-color: #A9435A;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
 }
-header h1::before {
-    content: "🎬";
-    margin-right: 10px;
-    font-size: 28px;
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #F3E6D8;
+    letter-spacing: 2px;
 }
+
+.logo-icon {
+    font-size: 35px;
+    color: #E8C36D;
+}
+
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
+
 .movie-card img {
     transition: transform 0.4s ease;
 }
@@ -225,6 +327,7 @@ header {
 .movie-card:hover img {
     transform: scale(1.05);
 }
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -240,6 +343,7 @@ header {
 .movie-card {
     animation: fadeIn 0.5s ease;
 }
+
 footer {
     background-color: #351D27;
     text-align: center;
@@ -258,6 +362,7 @@ footer p {
     margin: 8px 0;
     font-size: 14px;
 }
+
 #back-to-top {
     position: fixed;
     bottom: 25px;
@@ -276,6 +381,7 @@ footer p {
 #back-to-top:hover {
     background-color: #A9435A;
 }
+
 @media (max-width: 600px) {
     nav {
         gap: 12px;
@@ -288,6 +394,7 @@ footer p {
         bottom: 15px;
     }
 }
+
 @media (max-width: 600px) {
     .hero {
         padding: 35px 20px;
@@ -300,5 +407,21 @@ footer p {
 
     .hero p {
         font-size: 15px;
+    }
+}
+@media (max-width: 600px) {
+    .hero {
+        flex-direction: column;
+        padding: 35px 20px;
+        gap: 30px;
+    }
+
+    .reel {
+        width: 160px;
+        height: 160px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
     }
 }
