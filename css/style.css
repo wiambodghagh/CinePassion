@@ -21,6 +21,10 @@ header {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
 }
 
 header h1 {
@@ -168,29 +172,9 @@ input:focus {
     }
 }
 
-.hero {
-    background: linear-gradient(135deg, #40202E, #28151C, #5A2638);
-    padding: 65px 45px;
-    border-radius: 18px;
-    margin-bottom: 65px;
-    text-align: center;
-    border: 1px solid #704052;
-}
 
-.hero h2 {
-    font-size: 42px;
-    margin-bottom: 22px;
-    color: #F3E6D8;
-    letter-spacing: 1px;
-}
 
-.hero p {
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 650px;
-    margin: 0 auto 30px;
-    color: #E6CED0;
-}
+
 
 /* HERO SECTION */
 .hero {
@@ -313,12 +297,7 @@ header .logo {
     color: #E8C36D;
 }
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-}
+
 
 .movie-card img {
     transition: transform 0.4s ease;
@@ -383,36 +362,29 @@ footer p {
 }
 
 @media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 20px;
+    }
+
     nav {
         gap: 12px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    .back-to-top {
+    #back-to-top {
         right: 15px;
         bottom: 15px;
     }
-}
 
-@media (max-width: 600px) {
-    .hero {
-        padding: 35px 20px;
-        margin-bottom: 35px;
-    }
-
-    .hero h2 {
-        font-size: 28px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-}
-@media (max-width: 600px) {
     .hero {
         flex-direction: column;
         padding: 35px 20px;
+        margin-bottom: 35px;
         gap: 30px;
     }
 
@@ -423,5 +395,9 @@ footer p {
 
     .hero h2 {
         font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
     }
 }

@@ -18,9 +18,9 @@ async function searchMovies(query, page = 1, id) {
         if (id !== requestId) return;
 
         if (data.Response === "True") {
-           const filteredMovies = data.Search.filter(movie =>
-    movie.Title.toLowerCase().includes(query.toLowerCase())
-); 
+            const filteredMovies = data.Search.filter(movie =>
+                movie.Title.toLowerCase().includes(query.toLowerCase())
+            );
 
             filteredMovies.forEach(movie => {
                 const card = document.createElement("div");

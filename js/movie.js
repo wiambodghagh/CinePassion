@@ -26,6 +26,12 @@ async function getMovieDetails() {
         const favoriteButtonText = isFavorite
             ? "Retirer des favoris ❤️"
             : "Ajouter aux favoris ❤️";
+            const rating = Number(movie.imdbRating);
+const stars = movie.imdbRating !== "N/A"
+    ? Math.round(rating / 2)
+    : 0;
+
+const starsHTML = "★".repeat(stars) + "☆".repeat(5 - stars);
         detailsContainer.innerHTML = `
         <button id="favorite-button">${favoriteButtonText}</button>
             <h2>${movie.Title}</h2>
@@ -34,7 +40,11 @@ async function getMovieDetails() {
             <p><strong>Genre :</strong> ${movie.Genre}</p>
             <p><strong>Acteurs :</strong> ${movie.Actors}</p>
             <p><strong>Résumé :</strong> ${movie.Plot}</p>
-            <p><strong>Note IMDb :</strong> ${movie.imdbRating}/10</p>
+           <p class="movie-rating">
+    <strong>Note :</strong>
+    <span class="stars">${starsHTML}</span>
+    ${movie.imdbRating !== "N/A" ? `${stars}/5` : "Non disponible"}
+</p>
             <p><strong>Sortie DVD :</strong> ${dvdDate}</p>
         `;
     } else {
@@ -69,4 +79,3 @@ detailsContainer.addEventListener("click", (event) => {
         localStorage.setItem("favorites", JSON.stringify(favorites));
     }
 });
-

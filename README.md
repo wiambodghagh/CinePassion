@@ -1,7 +1,7 @@
-# 🎬 CinéVillage
+# 🎬 CinéPassion
 
 ## Description
-CinéVillage est un site web qui permet aux utilisateurs de découvrir des films grâce à l'API OMDb.
+CinéPassion est un site web qui permet aux utilisateurs de découvrir des films grâce à l'API OMDb.
 
 ## Fonctionnalités
 - Affichage des films avec leurs affiches et leurs titres.
