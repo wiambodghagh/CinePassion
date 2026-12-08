@@ -267,17 +267,43 @@ input:focus {
     margin: 0 auto 30px;
     color: #E6CED0;
 }
+
 .hero-button {
-    display: inline-block;
-    background-color: #8F3045;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: transparent;
     color: #F3E6D8;
-    padding: 13px 23px;
+    border: 1px solid #D6AD58;
+    padding: 14px 30px;
     margin-top: 28px;
-    border-radius: 8px;
+    border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
 }
+
+.hero-button::after {
+    content: "→";
+    color: #D6AD58;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #8F3045;
+    border-color: #8F3045;
+    color: #F3E6D8;
+    transform: translateY(-3px);
+}
+
+.hero-button:hover::after {
+    color: #F3E6D8;
+    transform: translateX(4px);
+}
+
 
 .hero-button:hover {
     background-color: #A9435A;
