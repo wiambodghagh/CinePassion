@@ -33,8 +33,8 @@ async function displayMovies() {
     while (added < 14 && currentSearchIndex < searches.length) {
         const search = searches[currentSearchIndex];
 
-        const response = await fetch(
-            `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(search)}&page=${currentPage}`
+     const response = await fetch(
+     `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(search)}&page=${currentPage}`
         );
 
         const data = await response.json();
@@ -50,7 +50,7 @@ async function displayMovies() {
                     card.classList.add("movie-card");
 
                     card.innerHTML = `
-                        <img src="${movie.Poster !== "N/A" ? movie.Poster : ""}" alt="${movie.Title}">
+                       <img src="${movie.Poster && movie.Poster !== "N/A" ? movie.Poster : "https://placehold.co/300x450/351D27/F3E6D8?text=No+Poster"}" alt="${movie.Title}" onerror="this.onerror=null;this.src='https://placehold.co/300x450/351D27/F3E6D8?text=No+Poster'">
                         <h3>${movie.Title}</h3>
                         <p>${movie.Year}</p>
                         <a href="movie.html?id=${movie.imdbID}">Voir détails</a>
